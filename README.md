@@ -13,15 +13,13 @@ TypeScript: Type-safe codebase for better maintainability.
 Scalable: Configured with production-ready Redis settings (auto-pipelining, connection backoff).
 
 TECH STACK
-Runtime: Node.js (ESM)
+Runtime: Node.js
 
 Language: TypeScript
 
 Framework: Express.js
 
-Database: Redis (via ioredis)
-
-Tools: ts-node, nodemon, dotenv
+Database: Redis
 
 ENV VARIABLES
 
@@ -63,14 +61,16 @@ Creates a short ID for a given long URL.
 Request Body:
 
 {
-"url": "[https://www.google.com/search?q=redis+documentation](https://www.google.com/search?q=redis+documentation)"
+"url": ""https://daily-dig-blog-app.vercel.app/""
 }
 
 Response (201 Created):
 
-{
-"shortId": "a1b2c3",
-"shortUrl": "http://localhost:3000/a1b2c3"
+"urlData": {
+"originalUrl": "https://daily-dig-blog-app.vercel.app/",
+"shortUrl": "http://localhost:3000/rpEfwc",
+"clicks": 0,
+"createdAt": "2025-12-07T20:50:01.158Z"
 }
 
 Curl Test:
@@ -83,10 +83,10 @@ curl -X POST http://localhost:3000/shorten \
 
 Endpoint: GET /:id
 
-Redirects the user to the original URL associated with the ID.
+Redirects to the original URL linked with the ID.
 
 Example:
-Open your browser and visit: http://localhost:3000/a1b2c3
+Open your browser and visit: "http://localhost:3000/rpEfwc"
 
 Behavior:
 

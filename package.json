@@ -1,0 +1,29 @@
+{
+    "name": "url-shortener",
+    "version": "1.0.0",
+    "description": "",
+    "main": "index.js",
+    "scripts": {
+        "build": "tsc",
+        "start": "node -r dotenv/configc dist/app.js ",
+        "dev": "tsc && nodemon --watch dist --ext js --exec \"node -r dotenv/config dist/app.js\"",
+        "debug:env": "node -r dotenv/config -e \"console.log('REDIS_URL is:', process.env.REDIS_URL ? 'LOADED' : 'UNDEFINED')\""
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "module",
+    "dependencies": {
+        "dotenv": "^16.4.5",
+        "express": "^5.2.1",
+        "ioredis": "^5.8.2",
+        "nanoid": "^5.1.6"
+    },
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/node": "^24.10.1",
+        "nodemon": "^3.1.11",
+        "ts-node": "^10.9.2",
+        "typescript": "^5.9.3"
+    }
+}
