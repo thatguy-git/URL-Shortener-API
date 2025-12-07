@@ -5,7 +5,7 @@
     "main": "index.js",
     "scripts": {
         "build": "tsc",
-        "start": "node -r dotenv/configc dist/app.js ",
+        "start": "node -r dotenv/config dist/app.js ",
         "dev": "tsc && nodemon --watch dist --ext js --exec \"node -r dotenv/config dist/app.js\"",
         "debug:env": "node -r dotenv/config -e \"console.log('REDIS_URL is:', process.env.REDIS_URL ? 'LOADED' : 'UNDEFINED')\""
     },
