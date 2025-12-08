@@ -10,7 +10,7 @@ Robust Error Handling: Handles network blips and Redis connection issues gracefu
 
 TypeScript: Type-safe codebase for better maintainability.
 
-Scalable: Configured with production-ready Redis settings (auto-pipelining, connection backoff).
+Scalable: Configured with production-ready Redis settings.
 
 TECH STACK
 Runtime: Node.js
@@ -68,7 +68,7 @@ Response (201 Created):
 
 "urlData": {
 "originalUrl": "https://daily-dig-blog-app.vercel.app/",
-"shortUrl": "http://localhost:3000/rpEfwc",
+"shortUrl": "http://link/rpEfwc",
 "clicks": 0,
 "createdAt": "2025-12-07T20:50:01.158Z"
 }
@@ -86,7 +86,7 @@ Endpoint: GET /:id
 Redirects to the original URL linked with the ID.
 
 Example:
-Open your browser and visit: "http://localhost:3000/rpEfwc"
+Open your browser and visit: "http://link/rpEfwc"
 
 Behavior:
 
