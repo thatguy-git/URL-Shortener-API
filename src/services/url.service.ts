@@ -72,6 +72,16 @@ export class UrlController {
                 res.status(404).json({ error: 'Short URL not found' });
                 return;
             }
+            console.log(`Found URL for ${id}: "${originalUrl}"`);
+
+            let finalUrl = originalUrl;
+            if (
+                !finalUrl.startsWith('http://') &&
+                !finalUrl.startsWith('https://')
+            ) {
+                console.log('URL missing protocol, Adding https://');
+                finalUrl = `https://${originalUrl}`;
+            }
 
             redisClient
                 .hincrby(id, 'clicks', 1)
@@ -79,7 +89,7 @@ export class UrlController {
                     console.error('Error tracking click:', err)
                 );
 
-            res.redirect(originalUrl);
+            res.redirect(finalUrl);
         } catch (error) {
             console.error('Error fetching from Redis:', error);
             res.status(500).json({ error: 'Internal Server Error' });
